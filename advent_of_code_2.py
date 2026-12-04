@@ -1,10 +1,30 @@
 # leer el conjunto de letras y convertirlas en un arreglo
+
 with open("list2.txt", "r") as f:
     texto = f.read().strip()
 # Separar cada letra y convertirla en un arreglo
 arreglo = list(texto)
 # arreglo de prueba
-prueba = ["r", "y", "b", "r", "y", "b"]
+prueba = [
+    "r",
+    "o",
+    "y",
+    "g",
+    "b",
+    "v",
+    "r",
+    "o",
+    "y",
+    "g",
+    "b",
+    "v",
+    "r",
+    "o",
+    "y",
+    "g",
+    "b",
+    "v",
+]
 
 
 # convertir las letras a numeros
@@ -32,25 +52,22 @@ def pasos1(array):
 
 
 def pasos2(array):
-    pasos = 0
-    pasoInicial = array[0] % 6
-    if pasoInicial == 0:
-        pasoInicial = 6
-    # buscar la posicion del primer 0
-    idx = array.index(0)
-    antes = array[:idx]  # anterior al primer 0
-    cola = array[idx:]  # desde el primer 0
+    conteo = [0] * 6
+    for x in array:
+        conteo[x] += 1
 
-    resultado = []
-
-    # juntar los 0
-    resultado.extend(x for x in cola if x == 0)
-    # ordenar por distancias
+    resultado = [0] * conteo[0]
     for valor in range(5, 0, -1):
-        resultado.extend(x for x in cola if x == valor)
+        resultado += [valor] * conteo[valor]
 
-    return antes + resultado
+    actual = 0
+    pasos = 0
+    for instr in resultado:
+        d = (instr - actual) % 6
+        pasos += d if d != 0 else 6
+        actual = instr
+    return pasos
 
 
-arreglo = convertir(arreglo)
-print(pasos2(arreglo))
+a = convertir(arreglo)
+print(pasos2(a))
